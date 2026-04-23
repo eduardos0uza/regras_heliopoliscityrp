@@ -935,3 +935,60 @@ body {
 .toast-success i { color: #10b981; }
 
 .data-flash { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); transition: 0.2s; }
+
+/* --- RESPONSIVENESS (MOBILE AAA) --- */
+@media (max-width: 1200px) {
+  .sys-main { padding: 60px 50px 40px; }
+  .terms-grid { grid-template-columns: 1fr; }
+  .severity-critical { grid-column: span 1; }
+  .hero-modules { gap: 16px; }
+  .s-footer-content { gap: 24px; padding: 30px; }
+  .s-footer-text h4 { font-size: 20px; }
+  .btn-store { padding: 14px 24px; font-size: 12px; }
+}
+
+@media (max-width: 992px) {
+  body { height: auto; overflow: visible; }
+  .layout { height: auto; }
+  .sys-content { flex-direction: column; overflow: visible; }
+  .sys-sidebar { 
+    width: 100%; border-right: none; border-bottom: 1px solid var(--border-mid); 
+    padding: 24px; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: start;
+  }
+  .sys-main { overflow: visible; }
+  .sys-search { display: none; }
+  .hero-modules { grid-template-columns: repeat(2, 1fr); }
+  .sys-sidebar-footer { grid-column: span 2; margin-top: 0; }
+  .passport-module { margin-bottom: 0; }
+  .s-footer-content { flex-direction: column; align-items: flex-start; text-align: left; }
+  .s-footer-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .s-footer-legal { flex-direction: column; gap: 24px; align-items: center; text-align: center; }
+}
+
+@media (max-width: 768px) {
+  .sys-header { padding: 0 20px; height: 70px; }
+  .sys-header-center { display: none; }
+  .brand-shield img { height: 36px; }
+  
+  .sys-sidebar { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .sys-sidebar-footer { grid-column: span 1; }
+  
+  .sys-main { padding: 40px 20px 20px; }
+  .hero-h2 { font-size: 32px; }
+  .hero-modules { grid-template-columns: 1fr; }
+  
+  .sec-title { font-size: 16px; }
+  .sys-rule-item { border-radius: var(--radius-sm); }
+  .rule-header { padding: 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .r-head-right { width: 100%; justify-content: space-between; }
+  .r-content { padding: 0 20px 20px 20px; }
+  
+  .t-card { padding: 20px; }
+  .t-badge { padding: 6px 12px; font-size: 10px; }
+  
+  .partner-card { padding: 12px 20px; flex-direction: column; text-align: center; }
+  
+  .s-footer-content { padding: 24px; }
+  .s-footer-text h4 { font-size: 18px; }
+  .btn-store { width: 100%; justify-content: center; }
+}
