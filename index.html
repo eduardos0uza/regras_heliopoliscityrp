@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="description"
+    content="Regras oficiais do servidor Heliópolis City FiveM. Leia atentamente para garantir uma boa convivência.">
+  <title>Regras Oficiais | Heliópolis City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/public/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="app" class="layout">
+    <!-- Header Superior -->
+    <header class="top-header">
+      <div class="header-left">
+        <img src="assets/public/logo.png" alt="Logo" class="mini-logo">
+        <div class="brand-info">
+          <h1>HELIÓPOLIS CITY</h1>
+          <span class="subtitle">REGRAS OFICIAIS</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="stat-item">
+          <span class="stat-value">+5.000</span>
+          <span class="stat-label">JOGADORES ATIVOS</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="acceptToday">1.253</span>
+          <span class="stat-label">ACEITARAM HOJE</span>
+        </div>
+        <div class="header-tags">
+          <span class="tag tag-red">RP SÉRIO</span>
+          <span class="tag tag-dim">STAFF ATIVA</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="PESQUISAR REGRAS...">
+          <button class="search-clear"><i class="fas fa-times"></i></button>
+        </div>
+        <button id="acceptBtn" class="btn-accept" disabled>
+          <i class="fas fa-check"></i> ACEITO
+        </button>
+      </div>
+    </header>
+
+    <div class="content-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top-card">
+          <div class="card-progress-header">
+            <span>VOCÊ PRECISA CONCLUIR 100%</span>
+            <span id="overallProgress">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progressFill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <div class="card-progress-footer">
+            <span id="sectionsCount">0/7 seções concluídas</span>
+            <button id="resetProgress" class="btn-reset-link">Reiniciar</button>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#intro" class="nav-item active">Início</a>
+          <div id="dynamicNav">
+            <!-- Injetado via JS -->
+          </div>
+          <a href="#termos" class="nav-item">Termos Essenciais</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button id="modeEssential" class="btn-quick">
+            <i class="fas fa-fire"></i> Regras Essenciais (Rápido)
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main-content">
+        <section id="intro">
+          <div class="heading">
+            <span class="accent-bar">|</span>
+            <h2>BEM-VINDO À CIDADE</h2>
+            <div class="eta">
+              <i class="far fa-clock"></i> Tempo médio: 3 minutos
+            </div>
+          </div>
+
+          <p class="intro-text">
+            Antes de jogar, você <span class="highlight">PRECISA</span> entender essas regras. Elas garantem um <span
+              class="highlight-red">RP justo</span> e evitam <span class="highlight-red">punições severas</span>.
+          </p>
+
+          <div class="intro-cards">
+            <div class="card card-red">
+              <div class="card-icon circle-red"></div>
+              <div class="card-body">
+                <h3>Regras Críticas</h3>
+                <p>Quebrar essas regras pode resultar em <strong>BANIMENTO IMEDIATO</strong> sem aviso prévio.</p>
+              </div>
+            </div>
+
+            <div class="card card-dark">
+              <div class="card-icon circle-blue"></div>
+              <div class="card-body">
+                <h3>Atualizações</h3>
+                <p>Atualizado hoje às 14:30</p>
+                <span class="badge-blue">+3 mudanças recentes</span>
+              </div>
+            </div>
+
+            <div class="card card-dark">
+              <div class="card-icon circle-gold"></div>
+              <div class="card-body">
+                <h3>Compromisso</h3>
+                <p>Ao aceitar, você concorda com <strong>todas as regras e punições</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="rulesSections">
+          <!-- Injetado via JS -->
+        </div>
+
+        <section class="sponsors-section">
+          <span class="section-label">PARCEIROS OFICIAIS</span>
+          <div class="sponsors-grid">
+            <div class="sponsor-item">
+              <i class="fas fa-shopping-bag"></i>
+              <span>Hiden Store</span>
+            </div>
+            <div class="sponsor-item">
+              <i class="fas fa-code"></i>
+              <span>HidenSystems</span>
+            </div>
+            <div class="sponsor-item">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Central Cart</span>
+            </div>
+            <div class="sponsor-item">
+              <i class="fas fa-gem"></i>
+              <span>Cacique Store</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          <div class="footer-top">
+            <div class="footer-left-zone">
+              <div class="brand-header">
+                <img src="assets/public/logo.png" alt="Logo" class="footer-logo">
+                <div class="brand-title">
+                  <h3>HELIÓPOLIS CITY</h3>
+                  <div class="brand-bar"></div>
+                </div>
+              </div>
+
+              <p class="footer-desc">
+                Conheça a nossa loja oficial e conquiste vantagens exclusivas enquanto ajuda a manter o servidor online.
+              </p>
+
+              <a href="https://heliopoliscityrp.centralcart.com.br/" target="_blank" class="btn-footer-store">
+                <i class="fas fa-shopping-cart"></i> VISITAR LOJA OFICIAL
+              </a>
+            </div>
+
+            <div class="footer-right-zone">
+              <!-- Espaço para futuras redes sociais se desejar -->
+            </div>
+          </div>
+
+          <div class="footer-bottom-bar">
+            <div class="bottom-left">
+              <span>&copy; 2026 HELIÓPOLIS CITY.</span>
+              <div class="separator"></div>
+              <span>TODOS OS DIREITOS RESERVADOS</span>
+              <div class="separator"></div>
+              <!-- <a href="#">TERMOS E CONDIÇÕES</a> -->
+            </div>
+
+            <div class="bottom-right">
+              <span>POWERED BY</span>
+              <img src="assets/public/logohiden.png" alt="HidenSystems" class="cc-logo">
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
