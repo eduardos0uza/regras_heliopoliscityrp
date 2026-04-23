@@ -5,204 +5,210 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#dc2626">
-  <meta name="description"
-    content="Regras oficiais do servidor Heliópolis City FiveM. Leia atentamente para garantir uma boa convivência.">
   <title>Regras Oficiais | Heliópolis City</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/public/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/public/logo.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
+  <!-- Cinematic FX Layers -->
+  <div class="ambient-fog"></div>
+  <div class="ambient-grid"></div>
+  <div class="ambient-logo"><img src="assets/public/logo.png" alt=""></div>
+
   <div id="app" class="layout">
-    <!-- Header Superior -->
-    <header class="top-header">
-      <div class="header-left">
-        <img src="assets/public/logo.png" alt="Logo" class="mini-logo">
-        <div class="brand-info">
-          <h1>HELIÓPOLIS CITY</h1>
-          <span class="subtitle">REGRAS OFICIAIS</span>
+    <!-- Top Command Bar -->
+    <header class="sys-header">
+      <div class="sys-header-left">
+        <div class="brand-shield">
+          <img src="assets/public/logo.png" alt="Logo">
+          <div class="brand-text">
+            <h1>HELIÓPOLIS CITY</h1>
+            <div class="brand-sub">REGRAS OFICIAIS</div>
+          </div>
         </div>
       </div>
 
-      <div class="header-center">
-        <div class="stat-item">
-          <span class="stat-value">+5.000</span>
-          <span class="stat-label">JOGADORES ATIVOS</span>
+      <div class="sys-header-center">
+        <div class="telemetry-block">
+          <i class="fas fa-satellite-dish"></i>
+          <div class="t-data">
+            <span class="t-val">+5.000</span>
+            <span class="t-lbl">CIDADÃOS ATIVOS</span>
+          </div>
         </div>
-        <div class="stat-item">
-          <span class="stat-value" id="acceptToday">1.253</span>
-          <span class="stat-label">ACEITARAM HOJE</span>
-        </div>
-        <div class="header-tags">
-          <span class="tag tag-red">RP SÉRIO</span>
-          <span class="tag tag-dim">STAFF ATIVA</span>
+        <div class="telemetry-divider"></div>
+        <div class="telemetry-block">
+          <i class="fas fa-fingerprint"></i>
+          <div class="t-data">
+            <span class="t-val" id="acceptToday">1.253</span>
+            <span class="t-lbl">AUTORIZAÇÕES HOJE</span>
+          </div>
         </div>
       </div>
 
-      <div class="header-right">
-        <div class="search-box">
-          <input type="text" id="searchInput" placeholder="PESQUISAR REGRAS...">
+      <div class="sys-header-right">
+        <div class="sys-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="BUSCAR ARTIGO PENAL...">
           <button class="search-clear"><i class="fas fa-times"></i></button>
         </div>
-        <button id="acceptBtn" class="btn-accept" disabled>
-          <i class="fas fa-check"></i> ACEITO
+        <button id="acceptBtn" class="btn-authorize" disabled>
+          <span class="btn-glow"></span>
+          <span class="btn-text">AUTORIZAR ENTRADA</span>
+          <i class="fas fa-power-off"></i>
         </button>
       </div>
     </header>
 
-    <div class="content-wrapper">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="sidebar-top-card">
-          <div class="card-progress-header">
-            <span>VOCÊ PRECISA CONCLUIR 100%</span>
-            <span id="overallProgress">0%</span>
+    <div class="sys-content">
+      <!-- Operations Sidebar -->
+      <aside class="sys-sidebar">
+        <div class="passport-module">
+          <div class="passport-header">
+            <i class="fas fa-id-card"></i> STATUS DO PASSAPORTE
           </div>
-          <div class="progress-bar-bg">
-            <div id="progressFill" class="progress-bar-fill" style="width: 0%"></div>
+          <div class="passport-ring">
+            <svg class="p-ring" width="80" height="80">
+              <circle class="p-ring-bg" cx="40" cy="40" r="36"></circle>
+              <circle id="progressRingFill" class="p-ring-fill" cx="40" cy="40" r="36"></circle>
+            </svg>
+            <div class="p-ring-text" id="overallProgress">0%</div>
           </div>
-          <div class="card-progress-footer">
-            <span id="sectionsCount">0/7 seções concluídas</span>
-            <button id="resetProgress" class="btn-reset-link">Reiniciar</button>
+          <div class="passport-info">
+            <span id="sectionsCount">0/0 protocolos verificados</span>
           </div>
+          <button id="resetProgress" class="btn-reset" title="Restaurar Protocolos">
+            <i class="fas fa-history"></i> ZERAR REGISTROS
+          </button>
         </div>
 
-        <nav class="sidebar-nav">
-          <a href="#intro" class="nav-item active">Início</a>
-          <div id="dynamicNav">
-            <!-- Injetado via JS -->
-          </div>
-          <a href="#termos" class="nav-item">Termos Essenciais</a>
+        <nav class="sys-nav">
+          <div class="nav-label">DIRETÓRIOS OFICIAIS</div>
+          <a href="#intro" class="nav-item active">
+            <i class="fas fa-crosshairs nav-pointer"></i>
+            <i class="fas fa-home nav-icon"></i>
+            <span class="nav-text">Início</span>
+          </a>
+          <div id="dynamicNav"></div>
+          <a href="#termos" class="nav-item">
+            <i class="fas fa-chevron-right nav-pointer"></i>
+            <i class="fas fa-book-dead nav-icon"></i>
+            <span class="nav-text">Termos Essenciais</span>
+          </a>
         </nav>
 
-        <div class="sidebar-bottom">
-          <button id="modeEssential" class="btn-quick">
-            <i class="fas fa-fire"></i> Regras Essenciais (Rápido)
+        <div class="sys-sidebar-footer">
+          <button id="modeEssential" class="btn-essential">
+            <i class="fas fa-exclamation-triangle"></i> MODO EMERGÊNCIA
           </button>
         </div>
       </aside>
 
-      <!-- Main -->
-      <main class="main-content">
-        <section id="intro">
-          <div class="heading">
-            <span class="accent-bar">|</span>
-            <h2>BEM-VINDO À CIDADE</h2>
-            <div class="eta">
-              <i class="far fa-clock"></i> Tempo médio: 3 minutos
-            </div>
+      <!-- Main Protocol Area -->
+      <main class="sys-main">
+        <section id="intro" class="hero-section">
+          <div class="hero-titles">
+            <div class="hero-chip">LEITURA OBRIGATÓRIA</div>
+            <h2 class="hero-h2">DIRETRIZES DA CIDADE</h2>
           </div>
 
-          <p class="intro-text">
-            Antes de jogar, você <span class="highlight">PRECISA</span> entender essas regras. Elas garantem um <span
-              class="highlight-red">RP justo</span> e evitam <span class="highlight-red">punições severas</span>.
+          <p class="hero-desc">
+            Sua entrada em HELIÓPOLIS CITY exige <strong class="text-white">conhecimento absoluto</strong> de nossa
+            legislação interna. O não cumprimento das diretrizes abaixo resultará em <strong class="text-red">ação
+              administrativa punitiva imediata</strong>. Você é o único responsável pelos seus atos.
           </p>
 
-          <div class="intro-cards">
-            <div class="card card-red">
-              <div class="card-icon circle-red"></div>
-              <div class="card-body">
-                <h3>Regras Críticas</h3>
-                <p>Quebrar essas regras pode resultar em <strong>BANIMENTO IMEDIATO</strong> sem aviso prévio.</p>
+          <div class="hero-modules">
+            <div class="h-module mod-danger">
+              <div class="h-mod-icon"><i class="fas fa-radiation"></i></div>
+              <div class="h-mod-body">
+                <h3>VIOLAÇÕES GRAVES</h3>
+                <p>Infrações estruturais resultam em <span class="text-white">EXTRADIÇÃO / BANIMENTO</span> instantâneo
+                  sem aviso prévio. Tolerância zero.</p>
               </div>
             </div>
 
-            <div class="card card-dark">
-              <div class="card-icon circle-blue"></div>
-              <div class="card-body">
-                <h3>Atualizações</h3>
-                <p>Atualizado hoje às 14:30</p>
-                <span class="badge-blue">+3 mudanças recentes</span>
+            <div class="h-module mod-sys">
+              <div class="h-mod-icon"><i class="fas fa-microchip"></i></div>
+              <div class="h-mod-body">
+                <h3>SINCRONIZAÇÃO</h3>
+                <p>Regras atualizadas em tempo real com a inteligência do servidor.</p>
+                <div class="mod-badge">SYS: ONLINE</div>
               </div>
             </div>
 
-            <div class="card card-dark">
-              <div class="card-icon circle-gold"></div>
-              <div class="card-body">
-                <h3>Compromisso</h3>
-                <p>Ao aceitar, você concorda com <strong>todas as regras e punições</strong>.</p>
+            <div class="h-module mod-auth">
+              <div class="h-mod-icon"><i class="fas fa-fingerprint"></i></div>
+              <div class="h-mod-body">
+                <h3>AUTENTICAÇÃO FINAL</h3>
+                <p>Confirmar leitura garante sua autorização no sistema e aceitação <span class="text-white">total dos
+                    termos penais</span>.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <div id="rulesSections">
-          <!-- Injetado via JS -->
-        </div>
+        <div id="rulesSections"></div>
 
-        <section class="sponsors-section">
-          <span class="section-label">PARCEIROS OFICIAIS</span>
-          <div class="sponsors-grid">
-            <div class="sponsor-item">
-              <i class="fas fa-shopping-bag"></i>
-              <span>Hiden Store</span>
+        <section class="sys-partners">
+          <div class="partner-title">FORNECEDORES OFICIAIS DO SERVIDOR</div>
+          <div class="partner-grid">
+            <div class="partner-card">
+              <img src="assets/public/hidenstore.png" alt="Hiden Store" class="p-img">
+              <span class="p-name">Hiden Store</span>
             </div>
-            <div class="sponsor-item">
-              <i class="fas fa-code"></i>
-              <span>HidenSystems</span>
+            <div class="partner-card">
+              <img src="assets/public/hidensystems.png" alt="HidenSystems" class="p-img">
+              <span class="p-name">HidenSystems</span>
             </div>
-            <div class="sponsor-item">
-              <i class="fas fa-shopping-cart"></i>
-              <span>Central Cart</span>
+            <div class="partner-card">
+              <img src="assets/public/centralcart.png" alt="Central Cart" class="p-img">
+              <span class="p-name">Central Cart</span>
             </div>
-            <div class="sponsor-item">
-              <i class="fas fa-gem"></i>
-              <span>Cacique Store</span>
+            <div class="partner-card">
+              <img src="assets/public/caciquestore.png" alt="Cacique Store" class="p-img">
+              <span class="p-name">Cacique Store</span>
             </div>
           </div>
         </section>
 
-        <footer class="main-footer">
-          <div class="footer-top">
-            <div class="footer-left-zone">
-              <div class="brand-header">
-                <img src="assets/public/logo.png" alt="Logo" class="footer-logo">
-                <div class="brand-title">
-                  <h3>HELIÓPOLIS CITY</h3>
-                  <div class="brand-bar"></div>
-                </div>
+        <footer class="sys-footer">
+          <div class="s-footer-content">
+            <div class="s-footer-main">
+              <img src="assets/public/logo.png" alt="Heliópolis City" class="s-footer-logo">
+              <div class="s-footer-text">
+                <h4>HELIÓPOLIS CITY</h4>
+                <p>Torne-se um apoiador ofical. Adquira vantagens <strong>VIP</strong> exclusivas, acelere sua trajetória e financie o crescimento do sistema.</p>
               </div>
-
-              <p class="footer-desc">
-                Conheça a nossa loja oficial e conquiste vantagens exclusivas enquanto ajuda a manter o servidor online.
-              </p>
-
-              <a href="https://heliopoliscityrp.centralcart.com.br/" target="_blank" class="btn-footer-store">
-                <i class="fas fa-shopping-cart"></i> VISITAR LOJA OFICIAL
-              </a>
             </div>
-
-            <div class="footer-right-zone">
-              <!-- Espaço para futuras redes sociais se desejar -->
-            </div>
+            <a href="https://heliopoliscityrp.centralcart.com.br/" target="_blank" class="btn-store">
+              <i class="fas fa-shopping-cart"></i> CENTRAL DE DOÇÕES
+            </a>
           </div>
-
-          <div class="footer-bottom-bar">
-            <div class="bottom-left">
-              <span>&copy; 2026 HELIÓPOLIS CITY.</span>
-              <div class="separator"></div>
-              <span>TODOS OS DIREITOS RESERVADOS</span>
-              <div class="separator"></div>
-              <!-- <a href="#">TERMOS E CONDIÇÕES</a> -->
+          <div class="s-footer-legal">
+            <div class="legal-left">
+              <span>&copy; 2026 HELIÓPOLIS CITY RP. TODOS OS DIREITOS RESERVADOS.</span>
             </div>
-
-            <div class="bottom-right">
-              <span>POWERED BY</span>
-              <img src="assets/public/logohiden.png" alt="HidenSystems" class="cc-logo">
+            <div class="legal-right">
+              <span class="lr-label">SISTEMA FORNECIDO POR</span>
+              <div class="lr-brand">
+                <img src="assets/public/hidensystems.png" alt="Hiden">
+                <span class="lr-name">HidenSystems</span>
+              </div>
             </div>
           </div>
         </footer>
       </main>
     </div>
-
     <div id="toastContainer" class="toast-container"></div>
   </div>
 
-  <!-- Scripts -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
